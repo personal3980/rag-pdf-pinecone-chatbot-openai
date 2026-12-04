@@ -1,0 +1,23 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+# Generated document content (may be confidential)
+data/*
+!data/.gitkeep
+*.log
+# Editors and operating systems
+.DS_Store
+.vscode/
+.idea/
