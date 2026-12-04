@@ -2,7 +2,7 @@
 import json
 from pydantic import BaseModel, Field
 
-FALLBACK = "I couldn't find that information in the provided PDF documents."
+FALLBACK = "I couldn't find that information in company rule book."
 
 
 class GroundedAnswer(BaseModel):
