@@ -66,7 +66,7 @@ precedence over `.env`. Restart Streamlit after changing configuration.
 | --- | --- |
 | `OPENAI_CHAT_API_KEY` | OpenAI key used for Q&A generation and chat |
 | `OPENAI_EMBEDDING_API_KEY` | OpenAI key used for embeddings |
-| `OPENAI_CHAT_MODEL` | `gpt-4.1-mini` |
+| `OPENAI_CHAT_MODEL` | `gpt-6-luna` |
 | `OPENAI_EMBEDDING_MODEL` | `text-embedding-3-small` |
 | `OPENAI_EMBEDDING_DIMENSIONS` | `1024`; matches the supplied Pinecone index |
 | `PINECONE_API_KEY` | Pinecone project API key |
@@ -130,6 +130,9 @@ chunks and uses stable vector IDs, so unchanged input does not produce duplicate
 records. A partial run may already have written earlier chunks; rerun to finish.
 Do not edit cache files manually. Delete the cache to regenerate using the same
 settings. Changing the generation prompt requires bumping `PROMPT_VERSION`.
+
+Switching chat models leaves existing vectors usable. If you regenerate Q&A with
+a different chat model, use a fresh namespace because the model affects vector IDs.
 
 **When replacing/removing PDFs, changing embedding models/dimensions, or changing
 chunking/prompts, use a new `PINECONE_NAMESPACE` and ingest the complete corpus.**

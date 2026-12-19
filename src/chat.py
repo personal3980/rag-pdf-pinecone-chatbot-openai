@@ -1,6 +1,7 @@
 """Retrieve source excerpts, then generate a cited answer or abstain."""
 import json
 from pydantic import BaseModel, Field
+from src.config import chat_options
 
 FALLBACK = "I couldn't find that information in company rule book."
 
@@ -33,7 +34,7 @@ def answer_question(services, question: str):
         return FALLBACK, []
 
     response = services.chat.chat.completions.parse(
-        model=settings.chat_model,
+        **chat_options(settings.chat_model),
         messages=[
             {'role': 'system', 'content': (
                 'Answer only using facts explicitly stated in the supplied source excerpts. '

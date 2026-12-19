@@ -23,6 +23,14 @@ class Settings:
     min_similarity: float
 
 
+def chat_options(model: str) -> dict[str, str]:
+    """Disable reasoning for Luna while preserving other models' defaults."""
+    options = {'model': model}
+    if model == 'gpt-6-luna':
+        options['reasoning_effort'] = 'none'
+    return options
+
+
 def load_settings() -> Settings:
     load_dotenv(ROOT / '.env')
     required = ['OPENAI_CHAT_API_KEY', 'OPENAI_EMBEDDING_API_KEY', 'PINECONE_API_KEY',
@@ -34,7 +42,7 @@ def load_settings() -> Settings:
         chat_key=os.environ['OPENAI_CHAT_API_KEY'],
         embedding_key=os.environ['OPENAI_EMBEDDING_API_KEY'],
         pinecone_key=os.environ['PINECONE_API_KEY'],
-        chat_model=os.getenv('OPENAI_CHAT_MODEL', 'gpt-4.1-mini'),
+        chat_model=os.getenv('OPENAI_CHAT_MODEL', 'gpt-6-luna'),
         embedding_model=os.getenv('OPENAI_EMBEDDING_MODEL', 'text-embedding-3-small'),
         dimensions=int(os.getenv('OPENAI_EMBEDDING_DIMENSIONS', '1024')),
         index_name=os.environ['PINECONE_INDEX_NAME'],
